@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## Unreleased (0.6.2-pre.2)
+
+- bumped turso to 0.8.4.
+
 ## Unreleased (0.6.1-pre.1)
 
 - bumped turso to 0.8.3.

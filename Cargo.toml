@@ -1,6 +1,6 @@
 [package]
 name = "db-keystore"
-version = "0.6.1-pre.1"
+version = "0.6.1-pre.2"
 authors = ["Steve Schoettler <stevelr-git@pm.me>"]
 categories = ["database", "api-bindings"]
 edition = "2024"
@@ -31,14 +31,14 @@ log = "0.4.34"
 regex = "1.13.1"
 serde = { version = "1.0.229", features = ["derive"], optional = true }
 serde_json = { version = "1.0.154", optional = true }
-turso = { version = "=0.8.3", default-features = false }
+turso = { version = "=0.8.4", default-features = false }
 uuid = { version = "1.28.0", features = ["v7"] }
 zeroize = "1.9.1"
 
 # pinned versions of all turso
-turso_core = "=0.8.3"
-turso_sdk_kit = "=0.8.3"
-turso_sync_sdk_kit = "=0.8.3"
+turso_core = "=0.8.4"
+turso_sdk_kit = "=0.8.4"
+turso_sync_sdk_kit = "=0.8.4"
 
 [target.'cfg(unix)'.dependencies]
 rustix = { version = "1.1", features = ["fs"] }
@@ -60,3 +60,6 @@ nursery = { level = "deny", priority = -1 }
 # that re-exports branches 0.5.1 (see patches/branches). Remove once turso bumps.
 [patch.crates-io]
 branches = { path = "patches/branches" }
+
+[lints]
+workspace = true

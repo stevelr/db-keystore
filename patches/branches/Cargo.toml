@@ -7,8 +7,8 @@
 name = "branches"
 version = "0.4.99"
 edition = "2021"
-publish = false
 license = "MIT"
+publish = false
 description = "Semver shim re-exporting branches 0.5 under a 0.4-compatible version"
 
 [lib]
@@ -21,3 +21,6 @@ prefetch = ["branches/prefetch"]
 
 [dependencies]
 branches = { version = "0.5.1", default-features = false }
+
+[lints]
+workspace = true
