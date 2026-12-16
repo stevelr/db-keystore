@@ -28,7 +28,7 @@ Modifier keys (all optional):
 - **`encryption-hexkey`** (alias `hexkey`): Encryption key as 64 hex digits (256-bit key) or 32 hex digits (128-bit key) (requires `cipher`).
 - **`index-always`** (alias `index_always`): `"true"` or `"false"`. Default `false`. Adds an index on `(service,user)` even when `allow-ambiguity` is true.
 - **`vfs`**: Optional VFS selection (`"memory"`, `"syscall"`, or `"io_uring"`).
-  - "memory": In-memory database. Data is entirely in RAM, and data is lost when process exits. When vfs=memory, `path` and encryption options are ignored.
+  - "memory": In-memory database. Data is entirely in RAM, and data is lost when process exits. When vfs=memory, `path` is ignored and encryption options are rejected with `Error::Invalid` (in-memory databases are not encrypted).
   - "syscall": Generic syscall backend. Uses standard POSIX system calls for file I/O. This is the most portable mode.
   - "io_uring": Linux io_uring backend. Uses Linux's modern async I/O interface for better performance. Only available on Linux.
 
