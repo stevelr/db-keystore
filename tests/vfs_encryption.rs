@@ -67,6 +67,33 @@ fn vfs_memory_is_accepted() {
     assert_eq!(value.as_str(), "dromomeryx");
 }
 
+#[test]
+fn vfs_memory_rejects_encryption_opts() {
+    let config = DbKeyStoreConfig {
+        vfs: Some("memory".to_string()),
+        encryption_opts: Some(EncryptionOpts::new("aes256gcm", HEXKEY_256).expect("opts")),
+        ..Default::default()
+    };
+    let err =
+        DbKeyStore::new(config).expect_err("vfs=memory with encryption_opts must fail closed");
+    assert!(
+        matches!(err, keyring_core::Error::Invalid(ref field, _) if field == "encryption"),
+        "expected Error::Invalid(\"encryption\", _), got: {err:?}"
+    );
+
+    let modifiers = HashMap::from([
+        ("vfs", "memory"),
+        ("encryption-cipher", "aes256gcm"),
+        ("encryption-hexkey", HEXKEY_256),
+    ]);
+    let err = DbKeyStore::new_with_modifiers(&modifiers)
+        .expect_err("vfs=memory with encryption modifiers must fail closed");
+    assert!(
+        matches!(err, keyring_core::Error::Invalid(ref field, _) if field == "encryption"),
+        "expected Error::Invalid(\"encryption\", _), got: {err:?}"
+    );
+}
+
 #[cfg(target_os = "linux")]
 #[test]
 fn vfs_io_uring_is_accepted() {

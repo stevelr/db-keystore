@@ -241,7 +241,7 @@ pub struct DbKeyStoreConfig {
     pub allow_ambiguity: bool,
 
     /// Database I/O strategy: "`memory`", "`syscall`", or "`io_uring`"
-    ///  - "`memory`": In-memory database. Data is entirely in RAM, and data is lost when process exits. When vfs=memory, `path` and `encryption_opts` are ignored.
+    ///  - "`memory`": In-memory database. Data is entirely in RAM, and data is lost when process exits. When vfs=memory, `path` is ignored and `encryption_opts` is rejected (`Error::Invalid`), because in-memory databases are not encrypted.
     ///  - "`syscall`": Generic syscall backend. Uses standard POSIX system calls for file I/O. This is the most portable mode.
     ///  - "`io_uring"`: Linux `io_uring` backend. Uses Linux's modern async I/O interface for better performance. Only available on Linux.
     pub vfs: Option<String>,
@@ -393,7 +393,14 @@ impl DbKeyStore {
         if let Some(vfs) = &config.vfs
             && vfs == "memory"
         {
-            // in-memory database. ignore path and encryption options
+            if encryption_opts.is_some() {
+                return Err(Error::Invalid(
+                    "encryption".to_string(),
+                    "encryption cannot be used with vfs=\"memory\" (in-memory stores are unencrypted)"
+                        .to_string(),
+                ));
+            }
+            // in-memory database. ignore path
             let db = map_turso(block_on(async {
                 Builder::new_local(":memory:")
                     .with_io("memory")
